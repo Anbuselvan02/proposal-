@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Question 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .btn-container {
+      margin-top: 20px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #ff4b5c;
+      font-weight: 600;
+    }
+
+    #noBtn {
+      background: white;
+      color: #555;
+      font-weight: 600;
+    }
+
+    /* Popup */
+    #popupOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    #popupBox {
+      background: white;
+      width: 90%;
+      max-width: 360px;
+      padding: 25px 20px;
+      border-radius: 15px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    #closePopup {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+      min-height: 80px;
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+
+    #submitBtn {
+      width: 100%;
+      padding: 12px;
+      background: #ff4b5c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    /* ❤️ Heart Explosion */
+    @keyframes heartBurst {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(3);
+        opacity: 0;
+      }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 30px;
+      animation: heartBurst 1s linear forwards;
+    }
+
+    /* 💔 Broken Heart falling */
+    @keyframes fall {
+      0% {
+        transform: translateY(-50px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(500px);
+        opacity: 0;
+      }
+    }
+
+    .broken {
+      position: absolute;
+      font-size: 40px;
+      animation: fall 1.5s linear forwards;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Do you love me? 💕</h1>
+
+  <div class="btn-container">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😅</button>
+  </div>
+
+  <!-- Popup -->
+  <div id="popupOverlay">
+    <div id="popupBox">
+      <button id="closePopup">&times;</button>
+      <h3 id="popupTitle">Write your message 💌</h3>
+      <textarea id="userText" placeholder="Type here..."></textarea>
+      <button id="submitBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="yesMusic" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+  <audio id="noMusic" src="https://www.fesliyanstudios.com/play-mp3/6680" preload="auto"></audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    const popupOverlay = document.getElementById("popupOverlay");
+    const closePopup = document.getElementById("closePopup");
+
+    const popupTitle = document.getElementById("popupTitle");
+    const submitBtn = document.getElementById("submitBtn");
+    const userText = document.getElementById("userText");
+
+    const yesMusic = document.getElementById("yesMusic");
+    const noMusic = document.getElementById("noMusic");
+
+    /* ❤️ YES button → Romantic Heart Explosion + input text */
+    yesBtn.addEventListener("click", () => {
+      yesMusic.play();
+      noMusic.pause();
+
+      popupTitle.innerHTML = "Awww you said YES! 💖<br>Why did you choose YES? Share your sweet thoughts about him/her 💕";
+      userText.placeholder = "Why you choose YES? Something romantic about him/her 💕";
+
+      popupOverlay.style.display = "flex";
+
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.textContent = "❤️";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1200);
+      }
+    });
+
+    /* 💔 NO button → Romantic Sad Rain + input text */
+    noBtn.addEventListener("click", () => {
+      noMusic.play();
+      yesMusic.pause();
+
+      popupTitle.innerHTML = "Oh no... you said NO 😢<br>Why did you choose NO? Share your honest feelings 💔";
+      userText.placeholder = "Why you choose NO? Reason about him/her 💔";
+
+      popupOverlay.style.display = "flex";
+
+      for (let i = 0; i < 15; i++) {
+        let bh = document.createElement("div");
+        bh.className = "broken";
+        bh.style.left = Math.random() * window.innerWidth + "px";
+        bh.style.top = "0px";
+        bh.textContent = "💔";
+        document.body.appendChild(bh);
+
+        setTimeout(() => bh.remove(), 1500);
+      }
+    });
+
+    /* Close popup */
+    closePopup.addEventListener("click", () => {
+      popupOverlay.style.display = "none";
+    });
+
+    /* Send button → WhatsApp */
+    submitBtn.addEventListener("click", () => {
+      const text = userText.value.trim();
+
+      if (text === "") {
+        alert("Please type a message ❤️");
+        return;
+      }
+
+      const msg =
+        "💌 *New Response* 💌\n\n" +
+        `⭐ *Message:* ${text}\n\n` +
+        "❤️ Sent from your Love Website";
+
+      const phone = "919894535691";
+
+      window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,
+        "_blank"
+      );
+
+      userText.value = "";
+      popupOverlay.style.display = "none";
+    });
+  </script>
+
+</body>
+
+</html>
